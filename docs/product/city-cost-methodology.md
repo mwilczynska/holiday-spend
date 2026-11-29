@@ -5,7 +5,7 @@ convert from stored AUD amounts using the latest available daily Frankfurter rat
 never rewrites city estimates, expense conversions, saved plans or budgets. Original transaction currencies and
 recorded FX provenance retain their stated units; worked examples below keep their fixed AUD assumptions.
 
-**Last updated:** 18 October 2026. Describes v1.2. Replaces the v1.1 version of this document.
+**Last updated:** 29 November 2026. Describes v1.2. Replaces the v1.1 version of this document.
 
 This document describes how Holiday Spend estimates what two people spend per day in a city, and how those estimates
 become a trip budget. It describes what the app does now. A short history of earlier methods is at the end.
@@ -314,10 +314,121 @@ confirmed on 142 cities that were set aside before any experiment. The measure i
 | v1.2 | 0.163 (about 18%) | 0.190 (about 21%) |
 
 By item, v1.2's typical errors are 7 to 11% for coffee, beer and meals, 20% for 3-star rooms, 23 to 25% for 1-star
-rooms and about 26% for hostels (38 to 49% before the hostel correction). The full record, including every experiment and why it was or was not adopted, is on the research
-branch (section 12).
+rooms and about 26% for hostels (38 to 49% before the hostel correction). Section 11 describes the experiments that
+produced v1.2. The full record, with every experiment and why it was or was not adopted, is on the research branch
+(section 13).
 
-## 11. Limitations
+## 11. How v1.2 was found
+
+v1.2 came out of a hill climb run in October 2026. Each experiment changed one thing about how the ten prices are
+produced and was scored against reference prices. It was kept only if it passed a rule fixed before the experiments
+began.
+
+**Scoring.** Every experiment uses the error score from section 10. For each anchor the score is
+|ln(estimate ÷ reference)|. Anchors are combined per city using budget weights: 3-star room 0.40, mid-range meal 0.16,
+inexpensive meal 0.12, 1-star room 0.08, beer 0.06, private hostel room 0.05, dorm bed 0.03, coffee 0.03. The city
+scores are then averaged across cities. Cocktail and wine have no reference prices, so they are not scored. Correction
+factors are fitted leave-one-city-out, so no city helps correct itself.
+
+**Acceptance rule.** Each candidate is compared city by city with the current best method on the same cities. The
+comparison is resampled 10,000 times (a paired bootstrap), which gives a 95% interval for the change. A change is
+accepted only if:
+
+- the average error falls by at least 0.015;
+- the whole 95% interval is an improvement;
+- no single anchor gets worse by more than 0.05;
+- the failure rate rises by no more than 2 points;
+- at least 90% of cities are scored under both methods.
+
+Prompt changes are judged after their own correction is refitted. A prompt change that only moves all prices up or
+down therefore earns nothing.
+
+**Panels.** Errors can be compared only within a panel.
+
+| Panel | Cities | What it is |
+| --- | --- | --- |
+| R1 | 54 | Well-known cities. Numbeo food and drink prices, Hostelworld hostels, KAYAK hotel ranges. Screening with Claude Haiku. |
+| R2 | 333 | R1 plus 279 smaller cities from the app library |
+| R3 | 333 | R2 with hotel references replaced by Booking.com and Trip.com prices, taxes included, typical across the year |
+| S100 | 100 | A fixed sample of R3, used for experiments too costly to run on all 333 cities |
+| Held out | 142 | Set aside before any experiment and scored once at the end |
+
+![City-cost hill climb: error by experiment in each panel, with the best accepted method as a line](../../public/figures/city-cost-hill-climb.svg)
+
+**What the experiments showed.**
+
+- **Correction did most of the work.** On R2, one factor per item cut the error from 0.299 to 0.266. A factor per item
+  and world region cut it to 0.224.
+- **Rewording the prompt did not help once the correction was applied.** That covers clearer item definitions,
+  accommodation definitions, a "prices are current" instruction, answering in local currency, and naming a local
+  example per item: each changed the error by less than 0.011. Giving prices for three comparable cities made it worse
+  (+0.018).
+- **The model mattered.** With the same correction, GPT-6 Luna scored 0.208 against Haiku's 0.224. Averaging the two
+  models' answers added nothing that met the threshold.
+- **Searching for food and drink prices helped; searching for accommodation did not.** Food and drink search gained
+  0.011 with Haiku, short of the threshold, and 0.035 with Luna. Adding accommodation searches made the error worse
+  (+0.021). Neither hostel-only searches nor real booking prices from comparable cities helped.
+- **Correction by country paid off only together with the other changes.** On its own it gained 0.007 to 0.009.
+  Combined with Luna and food-and-drink search as bundle 022, it gained 0.043 over Luna with region correction (95%
+  interval 0.032 to 0.054). That bundle became v1.2.
+- **Real hotel prices exposed Luna's 3-star bias.** Against booking-site prices (R3), Luna's uncorrected answers scored
+  0.435, mainly because its 3-star rooms came out about 60% too high. The correction absorbs this, and v1.2 scores
+  0.163.
+- **The gain held on unseen cities.** On the 142 held-out cities, v1.2 scored 0.190 against 0.220 for the previous
+  best, an improvement of 0.031 (95% interval 0.016 to 0.046). Almost all of it came from food and drink.
+- **Cheaper settings were not adopted.** Haiku at high instead of maximum effort was 0.014 worse.
+
+<details><summary>Key to the experiment numbers</summary>
+
+| # | Panel | Experiment | Error | Change (95% interval) | Result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | R1 | Original v1 prices | 0.390 | | reference |
+| 2 | R1 | v1.1 prompt, unchanged (Haiku) | 0.292 | | start |
+| 3 | R1 | Correction factor per item | 0.230 | −0.062 (−0.082, −0.041) | accepted |
+| 4 | R1 | Correction per item and region | 0.207 | −0.023 (−0.041, −0.003) | accepted |
+| 5 | R1 | Region correction, pulled towards none ¹ | 0.214 | −0.017 (−0.030, −0.004) | passed, not adopted |
+| 6 | R1 | Region correction, pulled towards item | 0.206 | −0.002 (−0.012, 0.009) | rejected |
+| 7 | R1 | Clearer item definitions | 0.197 | −0.010 (−0.023, 0.002) | rejected |
+| 8 | R1 | Prices of 3 comparable cities | 0.226 | +0.018 (0.003, 0.034) | rejected |
+| 9 | R1 | "Prices are current" instruction | 0.204 | −0.004 (−0.013, 0.005) | rejected |
+| 10 | R1 | Answer in local currency | 0.207 | −0.001 (−0.012, 0.010) | rejected |
+| 11 | R1 | Local example per item | 0.216 | +0.009 (−0.001, 0.019) | rejected |
+| 12 | R1 | Accommodation definitions | 0.206 | −0.001 (−0.010, 0.008) | rejected |
+| 13 | R1 | High instead of max effort ¹ | 0.225 | +0.014 (−0.003, 0.032) | rejected |
+| 14 | R1 | Web search for all prices ¹ | 0.216 | −0.009 (−0.032, 0.015) | rejected |
+| 15 | R2 | v1.1 prompt, unchanged (Haiku) | 0.299 | | start |
+| 16 | R2 | Correction factor per item | 0.266 | −0.033 (−0.042, −0.023) | accepted |
+| 17 | R2 | Correction per item and region | 0.224 | −0.043 (−0.053, −0.033) | accepted |
+| 18 | R2 | Region correction, pulled towards item | 0.224 | 0.000 (−0.001, 0.002) | rejected |
+| 19 | R2 | Clearer item definitions | 0.223 | 0.000 (−0.009, 0.008) | rejected |
+| 20 | R2 | Accommodation definitions | 0.222 | −0.002 (−0.011, 0.007) | rejected |
+| 21 | R2 | Correction per country | 0.217 | −0.007 (−0.012, −0.001) | rejected |
+| 22 | R2 | Web search for food and drink | 0.213 | −0.011 (−0.021, −0.001) | rejected |
+| 23 | R2 | GPT-6 Luna, region correction ¹ | 0.208 | −0.029 (−0.039, −0.019) | accepted |
+| 24 | R2 | Luna and Haiku averaged | 0.202 | −0.006 (−0.012, 0.001) | rejected |
+| 25 | R2 | Luna, correction per country | 0.199 | −0.009 (−0.014, −0.003) | rejected |
+| 26 | R2 | Bundle 022: Luna + food/drink search + country correction | 0.165 | −0.043 (−0.054, −0.032) | accepted |
+| 27 | R3 | v1.1 prompt, unchanged (Luna, no correction) | 0.435 | | start |
+| 28 | R3 | Luna, region correction ¹ | 0.205 | −0.027 (−0.036, −0.018) | accepted |
+| 29 | R3 | Luna + food/drink search | 0.171 | −0.035 (−0.044, −0.026) | accepted |
+| 30 | R3 | Bundle 022 (= v1.2) ¹ | 0.163 | −0.043 (−0.053, −0.033) | accepted |
+| 31 | R3 | Bundle 022 + hostel slope correction | 0.162 | 0.000 (−0.002, 0.001) | rejected |
+| 32 | S100 | Bundle 022 on 100 cities | 0.176 | | start |
+| 33 | S100 | Web search for accommodation too | 0.197 | +0.021 (−0.002, 0.044) | rejected |
+| 34 | S100 | Web search for hostels only | 0.179 | +0.003 (−0.017, 0.021) | rejected |
+| 35 | S100 | Booking prices of 4 comparable cities | 0.173 | −0.003 (−0.022, 0.017) | rejected |
+| 36 | Held out | Previous best: Luna, region correction | 0.220 | | start |
+| 37 | Held out | v1.2 | 0.190 | −0.031 (−0.046, −0.016) | accepted |
+
+¹ Judged against a variant other than the line beside it: #5 against #3; #13 against a repeat run of Haiku at max
+effort; #14 against #13; #23 and #28 against Luna with per-item correction; #30 against #28.
+
+</details>
+
+The figure is generated on the research branch by `scripts/city-cost-accuracy/hillclimb/plot-hill-climb.mjs`
+(`--light` for the copy in `public/figures/`), from the data behind the interactive progress page.
+
+## 12. Limitations
 
 - Accommodation remains the weakest part. The correction fixes the overall price level, but the model still does not
   know which cities are dearer than others; neither searching booking sites nor giving it comparable cities' prices
@@ -334,7 +445,7 @@ branch (section 12).
 
 When you know a real price, such as a booked hotel, use an override.
 
-## 12. Code and files
+## 13. Code and files
 
 | Path | Role |
 | --- | --- |
@@ -348,8 +459,9 @@ When you know a real price, such as a booked hotel, use an override.
 | `scripts/check-city-cost-v1-1.ts` | Checks formulas, rounding, the correction table and that the reference CSV is unchanged |
 | `scripts/add-cities-from-agent-responses.ts` | Adds cities in batches using the configured prompt and server path |
 | `docs/research/city-cost-accuracy.md` | Summary of the research behind v1.2 and how to continue it |
+| `public/figures/city-cost-hill-climb.svg` | Hill-climb figure in section 11 and on the Methodology page (generated on the research branch) |
 
-## 13. History of earlier methods
+## 14. History of earlier methods
 
 Only v1, v1.1 and v1.2 have shipped. The others were researched between July and August 2026 and set aside. The full
 record is in `docs/dev/LOG.md` and `docs/product/archive/methodology-v4.md`. The v3 and v4 data and tooling are on tag
@@ -357,7 +469,7 @@ record is in `docs/dev/LOG.md` and `docs/product/archive/methodology-v4.md`. The
 
 ### v1.1 to v1.2 (October 2026): measured improvement
 
-A research program measured v1.1 against a reference panel of 475 cities and tested 38 changes under a rule fixed in
+A research program measured v1.1 against a reference panel of 475 cities and tested 30 changes under a rule fixed in
 advance (an average improvement of at least 0.015 with a 95% range above zero, and no item worse by more than 0.05).
 Rewording the prompt, averaging two models, lower reasoning effort and searching for accommodation did not help once
 consistent bias was removed. What helped was correcting each item's consistent bias by country and region, and letting

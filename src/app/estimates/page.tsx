@@ -18,6 +18,7 @@ import {
   RefreshCw,
   SlidersHorizontal,
   Cpu,
+  TrendingDown,
 } from 'lucide-react';
 import { ModelComparisonChart } from '@/components/estimates/ModelComparisonChart';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -167,8 +168,17 @@ const history: {
     outcome: 'Replaced by v1.2',
     labels: ['What it did', 'Why it was replaced'],
     tried: 'Kept v1’s ten model prices and formulas, and moved the arithmetic, currency conversion and checks into the app. The model searched only for the exchange rate.',
-    why: 'Measured against real prices in 475 cities, its uncorrected prices were about 54% off on a typical item, mostly because model hotel prices sit well above booking-site prices. A research program tested 38 changes and adopted the two that helped.',
+    why: 'Measured against real prices in 475 cities, its uncorrected prices were about 54% off on a typical item, mostly because model hotel prices sit well above booking-site prices. A research program tested 30 changes and adopted the two that helped.',
   },
+];
+
+const hillClimbFindings: [string, string][] = [
+  ['Correction did most of the work.', 'On 333 cities, one factor per item cut the error from 0.299 to 0.266, and a factor per item and region to 0.224.'],
+  ['Rewording the prompt did not help once prices were corrected.', 'Clearer definitions, a “prices are current” instruction, local currency and local examples each moved the error by less than 0.011. Prices of comparable cities made it worse.'],
+  ['The model mattered.', 'With the same correction, GPT-6 Luna scored 0.208 against Claude Haiku’s 0.224. Averaging the two did not pass the rule.'],
+  ['Searching helped for food and drink, not accommodation.', 'Food and drink search gained 0.035 with Luna. Searching for hotels or hostels, or giving booking prices of comparable cities, did not help.'],
+  ['Correction by country paid off only in combination.', 'Alone it gained under 0.01. With Luna and food and drink search, as bundle 022, it gained 0.043: that bundle became v1.2.'],
+  ['The gain held on unseen cities.', 'On 142 held-out cities v1.2 scored 0.190 against 0.220 for the previous best (95% interval of the gain 0.016 to 0.046).'],
 ];
 
 const keyFacts = [
@@ -367,6 +377,42 @@ export default function EstimatesPage() {
           </p>
         </Tile>
       </div>
+
+      <Tile
+        title="How v1.2 was found"
+        icon={<TrendingDown />}
+        lead="Experiments run in October 2026, each kept only if it passed a rule fixed in advance"
+      >
+        <div className="overflow-x-auto rounded-xl border">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG figure generated on the research branch */}
+          <img
+            src="/figures/city-cost-hill-climb.svg"
+            width={1180}
+            height={712}
+            alt="Error score by experiment in five panels of reference cities. In each panel a line steps down at each accepted change. v1.2 reaches 0.163 on 333 development cities and 0.190 on 142 held-out cities."
+            className="h-auto w-full min-w-[760px]"
+          />
+        </div>
+        <p>
+          Each experiment changed one thing about how the ten prices are produced and was compared city by city with the
+          best method so far. The comparison was resampled 10,000 times to give a 95% interval. A change was accepted only
+          if the error fell by at least 0.015, the whole interval was an improvement, no item got worse by more than 0.05,
+          and failures did not rise. Prompt changes were judged after refitting their own correction, so shifting every
+          price up or down earned nothing.
+        </p>
+        <ul className="space-y-1.5">
+          {hillClimbFindings.map(([lead, detail]) => (
+            <li key={lead}>
+              <span className="font-semibold text-foreground">{lead}</span> {detail}
+            </li>
+          ))}
+        </ul>
+        <Note>
+          Panels use different cities or reference prices, so compare heights only within a panel. R3 replaced hotel
+          references with Booking.com and Trip.com prices, which is why uncorrected v1.1 scores 0.435 there. The
+          methodology document lists every numbered experiment.
+        </Note>
+      </Tile>
 
       <Tile
         title="Choosing a model"
