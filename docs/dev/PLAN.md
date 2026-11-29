@@ -9,7 +9,7 @@ Owner: add the hill-climb experiments and plot to the methodology, with clearer 
 - [x] `docs/product/city-cost-methodology.md` section 11 "How v1.2 was found" with scoring, acceptance rule, panels,
       figure, findings and numbered key; later sections renumbered; "38 changes" corrected to 30 judged changes.
 - [x] `/estimates` tile "How v1.2 was found" mirrors the section.
-- [ ] Merge to `main` and deploy (owner decision).
+- [x] Merged as PR #26 (`036a4238`) and deployed on 29 November 2026 (`sha-036a423`).
 
 ## Model-agnostic city generation (19 November 2026)
 

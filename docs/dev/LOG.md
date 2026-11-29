@@ -3999,3 +3999,8 @@ from GPT-6 Luna's uncorrected v1.1 score (0.435), matching the methodology's acc
 and the two Haiku rescore rows are left out of R3. Six points (5, 13, 14, 23, 28, 30) were judged against a variant
 other than the line beside them; the figure and key say so. The methodology's "38 changes" counted register rows,
 including starting points; the figure shows 30 judged changes, and the text now says 30.
+
+Rollout (29 November 2026): PR #26 squash-merged as `036a4238`; Production checks run 46216751432 published
+`sha-036a423`. The visible VPS queue runner deployed it from a verified Git bundle with the revision-checked image,
+after a full backup taken and verified with the old running image; the previous image is tagged for rollback. Local and
+public health passed, the figure is present in the container, and pre/post business-table counts matched.
