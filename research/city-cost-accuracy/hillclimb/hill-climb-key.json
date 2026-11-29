@@ -1,0 +1,502 @@
+[
+  {
+    "k": 1,
+    "panel": "R1",
+    "label": "Old v1 CSV prices",
+    "what": "The prices the app shipped with (v1 CSV), scored as a reference point.",
+    "error": 0.390204605452172,
+    "verdict": "reference",
+    "improvement": null,
+    "ci": null,
+    "against": null
+  },
+  {
+    "k": 2,
+    "panel": "R1",
+    "label": "v1.1 prompt, unchanged",
+    "what": "The production v1.1 prompt unchanged, answered by Haiku: the starting point.",
+    "error": 0.2919976732274475,
+    "verdict": "baseline",
+    "improvement": null,
+    "ci": null,
+    "against": null
+  },
+  {
+    "k": 3,
+    "panel": "R1",
+    "label": "Correction factor per item",
+    "what": "One correction factor per anchor, learnt from the other cities.",
+    "error": 0.23035056959107733,
+    "verdict": "accept",
+    "improvement": 0.061647103636370194,
+    "ci": [
+      0.040998745680488995,
+      0.0815839987668505
+    ],
+    "against": "001-v11-haiku-baseline"
+  },
+  {
+    "k": 4,
+    "panel": "R1",
+    "label": "Correction per item and region",
+    "what": "Correction factors per anchor and world region.",
+    "error": 0.20742460338884036,
+    "verdict": "accept",
+    "improvement": 0.02292596620223702,
+    "ci": [
+      0.0032353177679440115,
+      0.04114073236256555
+    ],
+    "against": "006-calibrate-anchor"
+  },
+  {
+    "k": 5,
+    "panel": "R1",
+    "label": "Region correction, shrunk to zero",
+    "what": "Region factors pulled towards no correction when a region has few cities.",
+    "error": 0.2135303642475824,
+    "verdict": "not_adopted",
+    "improvement": 0.016820205343495008,
+    "ci": [
+      0.0042538324965132055,
+      0.030025948341765762
+    ],
+    "against": "006-calibrate-anchor"
+  },
+  {
+    "k": 6,
+    "panel": "R1",
+    "label": "Region correction, shrunk to item",
+    "what": "Region factors pulled towards the anchor-wide factor when a region has few cities.",
+    "error": 0.205813571161015,
+    "verdict": "reject",
+    "improvement": 0.001611032227825412,
+    "ci": [
+      -0.008679580109789807,
+      0.012493475733615455
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 7,
+    "panel": "R1",
+    "label": "Clearer item definitions",
+    "what": "Prompt defines each item precisely (portion, venue type, serving size).",
+    "error": 0.19703992678039306,
+    "verdict": "reject",
+    "improvement": 0.010384676608447234,
+    "ci": [
+      -0.0015648720629154948,
+      0.022710721888490118
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 8,
+    "panel": "R1",
+    "label": "Prices of 3 comparable cities",
+    "what": "Prompt includes reference prices for three similar cities.",
+    "error": 0.22582850068643143,
+    "verdict": "reject",
+    "improvement": -0.018403897297591055,
+    "ci": [
+      -0.03432359940908851,
+      -0.0028685189373689737
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 9,
+    "panel": "R1",
+    "label": "\"Prices are current\" instruction",
+    "what": "Prompt stresses that prices must be current, not historical.",
+    "error": 0.2035175849740699,
+    "verdict": "reject",
+    "improvement": 0.003907018414770437,
+    "ci": [
+      -0.0049201336477891515,
+      0.012588732322752294
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 10,
+    "panel": "R1",
+    "label": "Ask in local currency",
+    "what": "Model answers in local currency; the app converts with a fixed exchange rate.",
+    "error": 0.20661292440791612,
+    "verdict": "reject",
+    "improvement": 0.0008116789809242871,
+    "ci": [
+      -0.01028897985896785,
+      0.012310660251123925
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 11,
+    "panel": "R1",
+    "label": "Local example per item",
+    "what": "Model names a typical local example for each item before pricing it.",
+    "error": 0.2162311716352935,
+    "verdict": "reject",
+    "improvement": -0.008806568246453105,
+    "ci": [
+      -0.018993212094212286,
+      0.001265226709036961
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 12,
+    "panel": "R1",
+    "label": "Accommodation definitions",
+    "what": "Stricter definitions of each accommodation tier.",
+    "error": 0.2063092997738322,
+    "verdict": "reject",
+    "improvement": 0.0011153036150081635,
+    "ci": [
+      -0.007559896711126929,
+      0.010162416477566619
+    ],
+    "against": "001-v11-haiku-baseline-cal-region"
+  },
+  {
+    "k": 13,
+    "panel": "R1",
+    "label": "Effort high instead of max (cost)",
+    "what": "Haiku at high reasoning effort instead of maximum, to cut cost.",
+    "error": 0.22492487893338223,
+    "verdict": "reject",
+    "improvement": -0.014169387454452368,
+    "ci": [
+      -0.03188560694784334,
+      0.002668409504972696
+    ],
+    "against": "013-v11-haiku-max-repeat1-cal-region"
+  },
+  {
+    "k": 14,
+    "panel": "R1",
+    "label": "Web search for prices (effort high)",
+    "what": "Model may search the web for all prices.",
+    "error": 0.21635830040202622,
+    "verdict": "reject",
+    "improvement": 0.008566578531355935,
+    "ci": [
+      -0.015171395037799153,
+      0.0317185852235072
+    ],
+    "against": "012-v11-haiku-effort-high-cal-region"
+  },
+  {
+    "k": 15,
+    "panel": "R2",
+    "label": "v1.1 prompt, unchanged (333 cities)",
+    "what": "Unchanged v1.1 prompt on the larger 333-city panel (Haiku, high effort).",
+    "error": 0.29918424563990287,
+    "verdict": "baseline",
+    "improvement": null,
+    "ci": null,
+    "against": null
+  },
+  {
+    "k": 16,
+    "panel": "R2",
+    "label": "Correction factor per item",
+    "what": "One correction factor per anchor.",
+    "error": 0.26642824751111954,
+    "verdict": "accept",
+    "improvement": 0.03275599812878321,
+    "ci": [
+      0.023490025045851452,
+      0.04229020187155084
+    ],
+    "against": "014-v11-haiku-high-r2"
+  },
+  {
+    "k": 17,
+    "panel": "R2",
+    "label": "Correction per item and region",
+    "what": "Correction factors per anchor and region.",
+    "error": 0.22377849232674263,
+    "verdict": "accept",
+    "improvement": 0.04264975518437704,
+    "ci": [
+      0.032578943479937644,
+      0.05306762614700485
+    ],
+    "against": "014-v11-haiku-high-r2-cal"
+  },
+  {
+    "k": 18,
+    "panel": "R2",
+    "label": "Region correction, shrunk to item",
+    "what": "Region factors pulled towards the anchor-wide factor.",
+    "error": 0.22406912992156783,
+    "verdict": "reject",
+    "improvement": -0.0002906375948253903,
+    "ci": [
+      -0.00181919678168596,
+      0.001242390428885826
+    ],
+    "against": "014-v11-haiku-high-r2-cal-region"
+  },
+  {
+    "k": 19,
+    "panel": "R2",
+    "label": "Clearer item definitions",
+    "what": "Precise item definitions, retested on 333 cities.",
+    "error": 0.22346659186732187,
+    "verdict": "reject",
+    "improvement": 0.00031190045942056923,
+    "ci": [
+      -0.008056921539742279,
+      0.00861749539184587
+    ],
+    "against": "014-v11-haiku-high-r2-cal-region"
+  },
+  {
+    "k": 20,
+    "panel": "R2",
+    "label": "Accommodation definitions",
+    "what": "Accommodation definitions, retested on 333 cities.",
+    "error": 0.22193463514822753,
+    "verdict": "reject",
+    "improvement": 0.0018438571785150332,
+    "ci": [
+      -0.006869280826933507,
+      0.010736958173374453
+    ],
+    "against": "014-v11-haiku-high-r2-cal-region"
+  },
+  {
+    "k": 21,
+    "panel": "R2",
+    "label": "Correction per country, shrunk to region",
+    "what": "Correction per country, pulled towards its region when it has few cities.",
+    "error": 0.21702630524598607,
+    "verdict": "reject",
+    "improvement": 0.0067521870807568315,
+    "ci": [
+      0.0009935926222335533,
+      0.012140413381563098
+    ],
+    "against": "014-v11-haiku-high-r2-cal-region"
+  },
+  {
+    "k": 22,
+    "panel": "R2",
+    "label": "Web search for food and drink only",
+    "what": "Up to five web searches for food and drink prices only; hotels stay estimates.",
+    "error": 0.21258055829189085,
+    "verdict": "reject",
+    "improvement": 0.01119793403485168,
+    "ci": [
+      0.0011896056909538714,
+      0.020835419423709752
+    ],
+    "against": "014-v11-haiku-high-r2-cal-region"
+  },
+  {
+    "k": 23,
+    "panel": "R2",
+    "label": "Production model (GPT-6 Luna) + region correction",
+    "what": "The production model, GPT-6 Luna at maximum effort, with region correction.",
+    "error": 0.20770830576470148,
+    "verdict": "accept",
+    "improvement": 0.028647640178203145,
+    "ci": [
+      0.01857705193081335,
+      0.03885607398234139
+    ],
+    "against": "101-v11-luna-r2-cal"
+  },
+  {
+    "k": 24,
+    "panel": "R2",
+    "label": "Luna and Haiku averaged",
+    "what": "Average of Luna and Haiku answers, then region correction.",
+    "error": 0.20205418178158407,
+    "verdict": "reject",
+    "improvement": 0.005654123983117463,
+    "ci": [
+      -0.0005305412102222713,
+      0.01162008060810298
+    ],
+    "against": "101-v11-luna-r2-cal-region"
+  },
+  {
+    "k": 25,
+    "panel": "R2",
+    "label": "Luna + correction per country",
+    "what": "Luna with country-in-region correction.",
+    "error": 0.19876350127372222,
+    "verdict": "reject",
+    "improvement": 0.008944804490979362,
+    "ci": [
+      0.0033622808414972487,
+      0.014352266904918502
+    ],
+    "against": "101-v11-luna-r2-cal-region"
+  },
+  {
+    "k": 26,
+    "panel": "R2",
+    "label": "Bundle: Luna + food/drink search + country correction",
+    "what": "Luna + food and drink search + country-in-region correction, registered as one package.",
+    "error": 0.16493373101099074,
+    "verdict": "accept",
+    "improvement": 0.04277457475371099,
+    "ci": [
+      0.03167685236913544,
+      0.05373259269907776
+    ],
+    "against": "101-v11-luna-r2-cal-region"
+  },
+  {
+    "k": 27,
+    "panel": "R3",
+    "label": "v1.1 prompt, unchanged (GPT-6 Luna, no correction)",
+    "what": "GPT-6 Luna's v1.1 answers scored without any correction: the starting point of the methodology table.",
+    "error": 0.43512932647251745,
+    "verdict": "baseline",
+    "improvement": null,
+    "ci": null,
+    "against": null
+  },
+  {
+    "k": 28,
+    "panel": "R3",
+    "label": "Luna + region correction",
+    "what": "The production model, GPT-6 Luna at maximum effort, with region correction.",
+    "error": 0.20544404057592308,
+    "verdict": "accept",
+    "improvement": 0.027016047331631706,
+    "ci": [
+      0.01783867997620945,
+      0.035890146199636756
+    ],
+    "against": "101-v11-luna-r2-cal"
+  },
+  {
+    "k": 29,
+    "panel": "R3",
+    "label": "Luna + food/drink search",
+    "what": "Luna with food and drink search, region correction.",
+    "error": 0.17080874513593042,
+    "verdict": "accept",
+    "improvement": 0.03463529543999256,
+    "ci": [
+      0.025964991303543336,
+      0.04350579721708146
+    ],
+    "against": "101-v11-luna-r2-cal-region"
+  },
+  {
+    "k": 30,
+    "panel": "R3",
+    "label": "Bundle 022 (R3 rescore)",
+    "what": "Luna + food and drink search + country-in-region correction, registered as one package.",
+    "error": 0.16267656332595803,
+    "verdict": "accept",
+    "improvement": 0.04276747724996488,
+    "ci": [
+      0.03319304112112602,
+      0.052610342584724565
+    ],
+    "against": "101-v11-luna-r2-cal-region"
+  },
+  {
+    "k": 31,
+    "panel": "R3",
+    "label": "Bundle 022 + hostel slope correction",
+    "what": "Fitted slope correction for hostels and 1-star on top of bundle 022 (their raw spread is too wide).",
+    "error": 0.1624275613767639,
+    "verdict": "reject",
+    "improvement": 0.0002490019491941548,
+    "ci": [
+      -0.0011966193055498336,
+      0.001677682128178694
+    ],
+    "against": "022-bundle-luna-search-country"
+  },
+  {
+    "k": 32,
+    "panel": "S100",
+    "label": "Bundle 022 on the 100-city sample",
+    "what": "Bundle 022 on a fixed 100-city sample, corrections refitted on those cities only.",
+    "error": 0.17593971477276213,
+    "verdict": "baseline",
+    "improvement": null,
+    "ci": null,
+    "against": null
+  },
+  {
+    "k": 33,
+    "panel": "S100",
+    "label": "Web search for accommodation too",
+    "what": "Up to four extra searches for hotel and hostel prices, plus bundle 022 correction.",
+    "error": 0.19660543231887143,
+    "verdict": "reject",
+    "improvement": -0.0206657175461092,
+    "ci": [
+      -0.04447659387965781,
+      0.002036989036380527
+    ],
+    "against": "022-bundle-s100"
+  },
+  {
+    "k": 34,
+    "panel": "S100",
+    "label": "Web search for hostels only (whole-room wording)",
+    "what": "Up to two hostel searches, private rooms priced for the whole room; hotels stay estimates.",
+    "error": 0.17866174812400376,
+    "verdict": "reject",
+    "improvement": -0.002722033351241696,
+    "ci": [
+      -0.021401195411884937,
+      0.01668581559249074
+    ],
+    "against": "022-bundle-s100"
+  },
+  {
+    "k": 35,
+    "panel": "S100",
+    "label": "Booking prices of 4 comparable cities as context",
+    "what": "Real booking prices of four other cities (same country first) given as context for accommodation.",
+    "error": 0.17303384426647322,
+    "verdict": "reject",
+    "improvement": 0.0029058705062889032,
+    "ci": [
+      -0.017120194206084304,
+      0.022352531339515824
+    ],
+    "against": "022-bundle-s100"
+  },
+  {
+    "k": 36,
+    "panel": "Test",
+    "label": "Previous best: Luna + region correction",
+    "what": "Previous best (Luna + region correction) on the 142 held-out cities.",
+    "error": 0.22041277978396082,
+    "verdict": "baseline",
+    "improvement": null,
+    "ci": null,
+    "against": null
+  },
+  {
+    "k": 37,
+    "panel": "Test",
+    "label": "Bundle 022 on held-out cities",
+    "what": "Bundle 022 on the 142 held-out cities, scored once.",
+    "error": 0.18950466835908245,
+    "verdict": "accept",
+    "improvement": 0.030908111424878246,
+    "ci": [
+      0.015917418510731286,
+      0.04605170409729782
+    ],
+    "against": "201-v11-luna-test"
+  }
+]

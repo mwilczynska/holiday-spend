@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 712" width="1180" height="712" role="img" aria-labelledby="t d">
+<title id="t">City-cost hill climb: estimate error by experiment, October 2026</title>
+<desc id="d">Each point is one experiment scored against reference prices; lower is better. The line in each panel is the best accepted method so far. The method adopted as v1.2 scores 0.163 on 333 development cities and 0.190 on 142 held-out cities.</desc>
+<style>
+  svg { --surface:#fcfcfb; --ink:#141413; --ink2:#4d4c48; --muted:#85847e; --grid:#e6e5e0; --band:#f3f2ee;
+    --R1:#2a78d6; --R2:#eb6834; --R3:#1a9a6c; --S100:#d0507f; --Test:#6250d6; }
+   @media (prefers-color-scheme: dark) { svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86; --grid:#2e2e2c; --band:#222220;
+    --R1:#3987e5; --R2:#d95926; --R3:#199e70; --S100:#d55181; --Test:#9085e9; } }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 17px; font-weight: 600; } .sub { font-size: 12.5px; }
+  .head { fill: var(--ink); font-size: 12.5px; font-weight: 600; } .psub { fill: var(--ink2); font-size: 11px; } .best { font-size: 11.5px; font-weight: 600; }
+  .axis { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .atitle { fill: var(--ink2); font-size: 12px; }
+  .tag { fill: var(--ink); font-size: 11.5px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .val { font-variant-numeric: tabular-nums; }
+  .num { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+</style><rect width="1180" height="712" fill="var(--surface)"/>
+<text class="title" x="16" y="30">How the city-cost estimates were improved, one tested change at a time (October 2026)</text>
+<text class="sub" x="16" y="52">Each point is one experiment, scored against real prices; lower is better. The line is the best method accepted so far. A change was accepted only if</text>
+<text class="sub" x="16" y="70">it lowered the error by at least 0.015 (to or below the dashed line) and its whole 95% interval was an improvement. Compare heights only within a panel.</text>
+<rect x="76" y="102" width="291.3590263691684" height="464" rx="6" fill="var(--band)"/>
+<rect x="84" y="112" width="12" height="3" rx="1.5" fill="var(--R1)"/>
+<text class="head" x="100" y="118">R1 · 54 cities</text>
+<text class="psub" x="84" y="136">screening with Claude Haiku</text>
+<rect x="381.92697768762685" y="102" width="249.73630831643004" height="464" rx="6" fill="var(--band)"/>
+<rect x="389.92697768762685" y="112" width="12" height="3" rx="1.5" fill="var(--R2)"/>
+<text class="head" x="405.92697768762685" y="118">R2 · 333 cities</text>
+<text class="psub" x="389.92697768762685" y="136">279 smaller cities added</text>
+<rect x="646.2312373225153" y="102" width="187.30223123732253" height="464" rx="6" fill="var(--band)"/>
+<rect x="654.2312373225153" y="112" width="12" height="3" rx="1.5" fill="var(--R3)"/>
+<text class="head" x="670.2312373225153" y="118">R3 · 333 cities</text>
+<text class="psub" x="654.2312373225153" y="136">real booking-site hotel prices</text>
+<rect x="848.1014198782963" y="102" width="124.86815415821502" height="464" rx="6" fill="var(--band)"/>
+<rect x="856.1014198782963" y="112" width="12" height="3" rx="1.5" fill="var(--S100)"/>
+<text class="head" x="872.1014198782963" y="118">S100</text>
+<text class="psub" x="856.1014198782963" y="136">100 of the R3 cities</text>
+<rect x="987.5375253549697" y="102" width="114.46247464503051" height="464" rx="6" fill="var(--band)"/>
+<rect x="995.5375253549697" y="112" width="12" height="3" rx="1.5" fill="var(--Test)"/>
+<text class="head" x="1011.5375253549697" y="118">Held out</text>
+<text class="psub" x="995.5375253549697" y="136">142 unseen cities</text>
+<line x1="76" x2="1102" y1="553.0967741935485" y2="553.0967741935485" stroke="var(--grid)"/>
+<text class="axis" x="68" y="557.0967741935485" text-anchor="end">0.15</text>
+<line x1="76" x2="1102" y1="488.58064516129036" y2="488.58064516129036" stroke="var(--grid)"/>
+<text class="axis" x="68" y="492.58064516129036" text-anchor="end">0.20</text>
+<line x1="76" x2="1102" y1="424.0645161290323" y2="424.0645161290323" stroke="var(--grid)"/>
+<text class="axis" x="68" y="428.0645161290323" text-anchor="end">0.25</text>
+<line x1="76" x2="1102" y1="359.54838709677426" y2="359.54838709677426" stroke="var(--grid)"/>
+<text class="axis" x="68" y="363.54838709677426" text-anchor="end">0.30</text>
+<line x1="76" x2="1102" y1="295.03225806451616" y2="295.03225806451616" stroke="var(--grid)"/>
+<text class="axis" x="68" y="299.03225806451616" text-anchor="end">0.35</text>
+<line x1="76" x2="1102" y1="230.5161290322581" y2="230.5161290322581" stroke="var(--grid)"/>
+<text class="axis" x="68" y="234.5161290322581" text-anchor="end">0.40</text>
+<line x1="76" x2="1102" y1="166.00000000000009" y2="166.00000000000009" stroke="var(--grid)"/>
+<text class="axis" x="68" y="170.00000000000009" text-anchor="end">0.45</text>
+<line x1="1102" x2="1106" y1="566.3071711288276" y2="566.3071711288276" stroke="var(--muted)"/>
+<text class="axis" x="1109" y="570.3071711288276">15%</text>
+<line x1="1102" x2="1106" y1="511.3915396207037" y2="511.3915396207037" stroke="var(--muted)"/>
+<text class="axis" x="1109" y="515.3915396207037">20%</text>
+<line x1="1102" x2="1106" y1="458.7179983042455" y2="458.7179983042455" stroke="var(--muted)"/>
+<text class="axis" x="1109" y="462.7179983042455">25%</text>
+<line x1="1102" x2="1106" y1="408.11062649355995" y2="408.11062649355995" stroke="var(--muted)"/>
+<text class="axis" x="1109" y="412.11062649355995">30%</text>
+<line x1="1102" x2="1106" y1="312.48743661778985" y2="312.48743661778985" stroke="var(--muted)"/>
+<text class="axis" x="1109" y="316.48743661778985">40%</text>
+<line x1="1102" x2="1106" y1="223.4643766346266" y2="223.4643766346266" stroke="var(--muted)"/>
+<text class="axis" x="1109" y="227.4643766346266">50%</text>
+<text class="atitle" transform="rotate(-90 20 366)" x="20" y="366" text-anchor="middle">Error score (lower is better)</text>
+<text class="atitle" transform="rotate(90 1162 366)" x="1162" y="366" text-anchor="middle">Typical price miss</text>
+<path d="M107.21703853955376,389.22880873877745 L128.02839756592294,389.22880873877745 M128.02839756592294,468.7734585921583 L148.8397565922921,468.7734585921583 M148.8397565922921,498.35535046601245 L365.27789046653146,498.35535046601245" fill="none" stroke="var(--R1)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+<path d="M99.93306288032454,369.8739700291 L107.21703853955376,369.8739700291 L128.02839756592294,369.8739700291 L128.02839756592294,449.41861988248087 L148.8397565922921,449.41861988248087 L148.8397565922921,479.000511756335 L365.27789046653146,479.000511756335" fill="none" stroke="var(--R1)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M392.3326572008114,379.9558120775447 L413.1440162271806,379.9558120775447 M413.1440162271806,422.2216161146845 L433.9553752535498,422.2216161146845 M433.9553752535498,477.2535582880741 L558.8235294117649,477.2535582880741 M558.8235294117649,497.98928288425617 L621.2576064908724,497.98928288425617 M621.2576064908724,553.1822825664635 L629.5821501014201,553.1822825664635" fill="none" stroke="var(--R2)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+<path d="M385.0486815415822,360.60097336786725 L392.3326572008114,360.60097336786725 L413.1440162271806,360.60097336786725 L413.1440162271806,402.86677740500704 L433.9553752535498,402.86677740500704 L433.9553752535498,457.89871957839665 L558.8235294117649,457.89871957839665 L558.8235294117649,478.63444417457873 L621.2576064908724,478.63444417457873 L621.2576064908724,533.8274438567862 L629.5821501014201,533.8274438567862" fill="none" stroke="var(--R2)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M673.2860040567953,204.54280455159042 L694.0973630831644,204.54280455159042 M694.0973630831644,500.91091538590575 L714.9087221095335,500.91091538590575 M714.9087221095335,545.6016191794447 L735.7200811359028,545.6016191794447 M735.7200811359028,556.0947569987638 L764.8559837728196,556.0947569987638" fill="none" stroke="var(--R3)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+<path d="M666.002028397566,185.18796584191298 L673.2860040567953,185.18796584191298 L694.0973630831644,185.18796584191298 L694.0973630831644,481.5560766762283 L714.9087221095335,481.5560766762283 L714.9087221095335,526.2467804697673 L735.7200811359028,526.2467804697673 L735.7200811359028,536.7399182890865 L764.8559837728196,536.7399182890865" fill="none" stroke="var(--R3)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M875.1561866125762,538.9810131964359 L945.9148073022315,538.9810131964359" fill="none" stroke="var(--S100)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+<path d="M867.872210953347,519.6261744867586 L875.1561866125762,519.6261744867586 L945.9148073022315,519.6261744867586" fill="none" stroke="var(--S100)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1014.5922920892497,481.596413181986 L1035.4036511156187,481.596413181986 M1035.4036511156187,521.4778472786033 L1043.7281947261663,521.4778472786033" fill="none" stroke="var(--Test)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+<path d="M1007.3083164300205,462.2415744723086 L1014.5922920892497,462.2415744723086 L1035.4036511156187,462.2415744723086 L1035.4036511156187,502.12300856892585 L1043.7281947261663,502.12300856892585" fill="none" stroke="var(--Test)" stroke-width="2.5" stroke-linejoin="round"/>
+<g><title>1. Old v1 CSV prices: 0.390 (about 48%)</title>
+<path d="M86.40567951318458,237.15534780364905 L92.40567951318458,243.15534780364905 L86.40567951318458,249.15534780364905 L80.40567951318458,243.15534780364905 Z" fill="var(--R1)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="86.40567951318458" y="582" text-anchor="middle">1</text>
+<text class="tag" x="94.40567951318458" y="234.15534780364905" text-anchor="start">original v1 prices</text>
+<g><title>2. v1.1 prompt, unchanged: 0.292 (about 34%)</title>
+<rect x="102.21703853955376" y="364.8739700291" width="10" height="10" fill="var(--R1)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="107.21703853955376" y="582" text-anchor="middle">2</text>
+<text class="tag" x="115.21703853955376" y="360.8739700291" text-anchor="start">v1.1, Haiku</text>
+<line x1="128.02839756592294" x2="128.02839756592294" y1="475.1436458572942" y2="422.7755773587632" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="125.02839756592294" x2="131.02839756592294" y1="475.1436458572942" y2="475.1436458572942" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="125.02839756592294" x2="131.02839756592294" y1="422.7755773587632" y2="422.7755773587632" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>3. Correction factor per item: 0.230 (about 26%); change -0.062, 95% interval -0.082 to -0.041</title>
+<circle cx="128.02839756592294" cy="449.41861988248087" r="5.5" fill="var(--R1)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="128.02839756592294" y="582" text-anchor="middle">3</text>
+<text class="tag" x="136.02839756592294" y="437.41861988248087" text-anchor="start">per-item correction</text>
+<line x1="148.8397565922921" x2="148.8397565922921" y1="502.5034358341783" y2="453.5932234540215" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="145.8397565922921" x2="151.8397565922921" y1="502.5034358341783" y2="502.5034358341783" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="145.8397565922921" x2="151.8397565922921" y1="453.5932234540215" y2="453.5932234540215" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>4. Correction per item and region: 0.207 (about 23%); change -0.023, 95% interval -0.041 to -0.003</title>
+<circle cx="148.8397565922921" cy="479.000511756335" r="5.5" fill="var(--R1)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="148.8397565922921" y="582" text-anchor="middle">4</text>
+<text class="tag" x="140.8397565922921" y="496.000511756335" text-anchor="end">+ by region</text>
+<line x1="169.65111561866127" x2="169.65111561866127" y1="488.16177903314633" y2="454.9074360070139" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="166.65111561866127" x2="172.65111561866127" y1="488.16177903314633" y2="488.16177903314633" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="166.65111561866127" x2="172.65111561866127" y1="454.9074360070139" y2="454.9074360070139" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>5. Region correction, shrunk to zero: 0.214 (about 24%); change -0.017, 95% interval -0.030 to -0.004</title>
+<circle cx="169.65111561866127" cy="471.1221106482808" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/><circle cx="169.65111561866127" cy="471.1221106482808" r="1.8" fill="var(--R1)"/>
+</g>
+<text class="num" x="169.65111561866127" y="582" text-anchor="middle">5</text>
+<line x1="190.46247464503045" x2="190.46247464503045" y1="495.12112560616134" y2="467.80105355015456" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="187.46247464503045" x2="193.46247464503045" y1="495.12112560616134" y2="495.12112560616134" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="187.46247464503045" x2="193.46247464503045" y1="467.80105355015456" y2="467.80105355015456" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>6. Region correction, shrunk to item: 0.206 (about 23%); change -0.002, 95% interval -0.012 to 0.009</title>
+<circle cx="190.46247464503045" cy="481.0792630180452" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="190.46247464503045" y="582" text-anchor="middle">6</text>
+<line x1="211.27383367139961" x2="211.27383367139961" y1="508.30466903180627" y2="476.98132199773454" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="208.27383367139961" x2="214.27383367139961" y1="508.30466903180627" y2="508.30466903180627" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="208.27383367139961" x2="214.27383367139961" y1="476.98132199773454" y2="476.98132199773454" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>7. Clearer item definitions: 0.197 (about 22%); change -0.010, 95% interval -0.023 to 0.002</title>
+<circle cx="211.27383367139961" cy="492.40009447691216" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="211.27383367139961" y="582" text-anchor="middle">7</text>
+<line x1="232.08519269776878" x2="232.08519269776878" y1="475.2991969984396" y2="434.7119963897692" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="229.08519269776878" x2="235.08519269776878" y1="475.2991969984396" y2="475.2991969984396" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="229.08519269776878" x2="235.08519269776878" y1="434.7119963897692" y2="434.7119963897692" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>8. Prices of 3 comparable cities: 0.226 (about 25%); change 0.018, 95% interval 0.003 to 0.034</title>
+<circle cx="232.08519269776878" cy="455.2535475013788" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="232.08519269776878" y="582" text-anchor="middle">8</text>
+<line x1="252.89655172413796" x2="252.89655172413796" y1="495.2440373340799" y2="472.6519522108007" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="249.89655172413796" x2="255.89655172413796" y1="495.2440373340799" y2="495.2440373340799" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="249.89655172413796" x2="255.89655172413796" y1="472.6519522108007" y2="472.6519522108007" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>9. "Prices are current" instruction: 0.204 (about 23%); change -0.004, 95% interval -0.013 to 0.005</title>
+<circle cx="252.89655172413796" cy="484.0418258399098" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="252.89655172413796" y="582" text-anchor="middle">9</text>
+<line x1="273.70791075050715" x2="273.70791075050715" y1="494.885234661011" y2="465.7244087125055" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="270.70791075050715" x2="276.70791075050715" y1="494.885234661011" y2="494.885234661011" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="270.70791075050715" x2="276.70791075050715" y1="465.7244087125055" y2="465.7244087125055" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>10. Ask in local currency: 0.207 (about 23%); change -0.001, 95% interval -0.012 to 0.010</title>
+<circle cx="273.70791075050715" cy="480.04783947365667" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="273.70791075050715" y="582" text-anchor="middle">10</text>
+<line x1="294.5192697768763" x2="294.5192697768763" y1="480.63306234864075" y2="454.49314131219006" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="291.5192697768763" x2="297.5192697768763" y1="480.63306234864075" y2="480.63306234864075" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="291.5192697768763" x2="297.5192697768763" y1="454.49314131219006" y2="454.49314131219006" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>11. Local example per item: 0.216 (about 24%); change 0.009, 95% interval -0.001 to 0.019</title>
+<circle cx="294.5192697768763" cy="467.6371978899439" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="294.5192697768763" y="582" text-anchor="middle">11</text>
+<line x1="315.3306288032455" x2="315.3306288032455" y1="492.1133072112597" y2="469.24580632262285" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="312.3306288032455" x2="318.3306288032455" y1="492.1133072112597" y2="492.1133072112597" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="312.3306288032455" x2="318.3306288032455" y1="469.24580632262285" y2="469.24580632262285" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>12. Accommodation definitions: 0.206 (about 23%); change -0.001, 95% interval -0.010 to 0.008</title>
+<circle cx="315.3306288032455" cy="480.43961319505524" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="315.3306288032455" y="582" text-anchor="middle">12</text>
+<line x1="336.14198782961466" x2="336.14198782961466" y1="478.14570067876497" y2="433.559872997712" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="333.14198782961466" x2="339.14198782961466" y1="478.14570067876497" y2="478.14570067876497" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="333.14198782961466" x2="339.14198782961466" y1="433.559872997712" y2="433.559872997712" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>13. Effort high instead of max (cost): 0.225 (about 25%); change 0.014, 95% interval -0.003 to 0.032</title>
+<circle cx="336.14198782961466" cy="456.4195110537004" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="336.14198782961466" y="582" text-anchor="middle">13</text>
+<line x1="356.9533468559838" x2="356.9533468559838" y1="497.34671779370973" y2="436.84351745654027" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="353.9533468559838" x2="359.9533468559838" y1="497.34671779370973" y2="497.34671779370973" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<line x1="353.9533468559838" x2="359.9533468559838" y1="436.84351745654027" y2="436.84351745654027" stroke="var(--R1)" stroke-width="1.5" opacity=".55"/>
+<g><title>14. Web search for prices (effort high): 0.216 (about 24%); change -0.009, 95% interval -0.032 to 0.015</title>
+<circle cx="356.9533468559838" cy="467.4731607715791" r="4.6" fill="var(--surface)" stroke="var(--R1)" stroke-width="1.5"/>
+</g>
+<text class="num" x="356.9533468559838" y="582" text-anchor="middle">14</text>
+<g><title>15. v1.1 prompt, unchanged (333 cities): 0.299 (about 35%)</title>
+<rect x="387.3326572008114" y="355.60097336786725" width="10" height="10" fill="var(--R2)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="392.3326572008114" y="582" text-anchor="middle">15</text>
+<text class="tag" x="400.3326572008114" y="351.60097336786725" text-anchor="start">v1.1, Haiku</text>
+<line x1="413.1440162271806" x2="413.1440162271806" y1="415.1689757827718" y2="390.91068310444996" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="410.1440162271806" x2="416.1440162271806" y1="415.1689757827718" y2="415.1689757827718" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="410.1440162271806" x2="416.1440162271806" y1="390.91068310444996" y2="390.91068310444996" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>16. Correction factor per item: 0.266 (about 31%); change -0.033, 95% interval -0.042 to -0.023</title>
+<circle cx="413.1440162271806" cy="402.86677740500704" r="5.5" fill="var(--R2)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="413.1440162271806" y="582" text-anchor="middle">16</text>
+<text class="tag" x="421.1440162271806" y="393.86677740500704" text-anchor="start">per-item correction</text>
+<line x1="433.9553752535498" x2="433.9553752535498" y1="471.34113372372286" y2="444.9041238307329" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="430.9553752535498" x2="436.9553752535498" y1="471.34113372372286" y2="471.34113372372286" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="430.9553752535498" x2="436.9553752535498" y1="444.9041238307329" y2="444.9041238307329" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>17. Correction per item and region: 0.224 (about 25%); change -0.043, 95% interval -0.053 to -0.033</title>
+<circle cx="433.9553752535498" cy="457.89871957839665" r="5.5" fill="var(--R2)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="433.9553752535498" y="582" text-anchor="middle">17</text>
+<text class="tag" x="427.9553752535498" y="449.89871957839665" text-anchor="end">+ by region</text>
+<line x1="454.766734279919" x2="454.766734279919" y1="459.50180400276565" y2="455.55136889235047" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="451.766734279919" x2="457.766734279919" y1="459.50180400276565" y2="459.50180400276565" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="451.766734279919" x2="457.766734279919" y1="455.55136889235047" y2="455.55136889235047" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>18. Region correction, shrunk to item: 0.224 (about 25%); change 0.000, 95% interval -0.001 to 0.002</title>
+<circle cx="454.766734279919" cy="457.5237033270093" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="454.766734279919" y="582" text-anchor="middle">18</text>
+<line x1="475.5780933062881" x2="475.5780933062881" y1="469.0180684711012" y2="447.50269178518107" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="472.5780933062881" x2="478.5780933062881" y1="469.0180684711012" y2="469.0180684711012" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="472.5780933062881" x2="478.5780933062881" y1="447.50269178518107" y2="447.50269178518107" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>19. Clearer item definitions: 0.223 (about 25%); change -0.000, 95% interval -0.009 to 0.008</title>
+<circle cx="475.5780933062881" cy="458.3011717841008" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="475.5780933062881" y="582" text-anchor="middle">19</text>
+<line x1="496.3894523326573" x2="496.3894523326573" y1="471.7528591569444" y2="449.0351314146115" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="493.3894523326573" x2="499.3894523326573" y1="471.7528591569444" y2="471.7528591569444" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="493.3894523326573" x2="499.3894523326573" y1="449.0351314146115" y2="449.0351314146115" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>20. Accommodation definitions: 0.222 (about 25%); change -0.002, 95% interval -0.011 to 0.007</title>
+<circle cx="496.3894523326573" cy="460.2778901313193" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="496.3894523326573" y="582" text-anchor="middle">20</text>
+<line x1="517.2008113590265" x2="517.2008113590265" y1="473.56376910299383" y2="459.18077457482667" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="514.2008113590265" x2="520.2008113590265" y1="473.56376910299383" y2="473.56376910299383" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="514.2008113590265" x2="520.2008113590265" y1="459.18077457482667" y2="459.18077457482667" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>21. Correction per country, shrunk to region: 0.217 (about 24%); change -0.007, 95% interval -0.012 to -0.001</title>
+<circle cx="517.2008113590265" cy="466.61121903743737" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="517.2008113590265" y="582" text-anchor="middle">21</text>
+<line x1="538.0121703853956" x2="538.0121703853956" y1="484.78313173802223" y2="459.4336946634985" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="535.0121703853956" x2="541.0121703853956" y1="484.78313173802223" y2="484.78313173802223" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="535.0121703853956" x2="541.0121703853956" y1="459.4336946634985" y2="459.4336946634985" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>22. Web search for food and drink only: 0.213 (about 24%); change -0.011, 95% interval -0.021 to -0.001</title>
+<circle cx="538.0121703853956" cy="472.34766672014086" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="538.0121703853956" y="582" text-anchor="middle">22</text>
+<line x1="558.8235294117649" x2="558.8235294117649" y1="491.80661682507974" y2="465.6401367585919" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="555.8235294117649" x2="561.8235294117649" y1="491.80661682507974" y2="491.80661682507974" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="555.8235294117649" x2="561.8235294117649" y1="465.6401367585919" y2="465.6401367585919" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>23. Production model (GPT-6 Luna) + region correction: 0.208 (about 23%); change -0.029, 95% interval -0.039 to -0.019</title>
+<circle cx="558.8235294117649" cy="478.63444417457873" r="5.5" fill="var(--R2)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="558.8235294117649" y="582" text-anchor="middle">23</text>
+<text class="tag" x="566.8235294117649" y="469.63444417457873" text-anchor="start">GPT-6 Luna</text>
+<line x1="579.634888438134" x2="579.634888438134" y1="493.6280965721309" y2="477.9498748710661" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="576.634888438134" x2="582.634888438134" y1="493.6280965721309" y2="493.6280965721309" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="576.634888438134" x2="582.634888438134" y1="477.9498748710661" y2="477.9498748710661" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>24. Luna and Haiku averaged: 0.202 (about 22%); change -0.006, 95% interval -0.012 to 0.001</title>
+<circle cx="579.634888438134" cy="485.9300880237625" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="579.634888438134" y="582" text-anchor="middle">24</text>
+<line x1="600.4462474645031" x2="600.4462474645031" y1="497.1534982454412" y2="482.97287106683314" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="597.4462474645031" x2="603.4462474645031" y1="497.1534982454412" y2="497.1534982454412" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="597.4462474645031" x2="603.4462474645031" y1="482.97287106683314" y2="482.97287106683314" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>25. Luna + correction per country: 0.199 (about 22%); change -0.009, 95% interval -0.014 to -0.003</title>
+<circle cx="600.4462474645031" cy="490.1761273887455" r="4.6" fill="var(--surface)" stroke="var(--R2)" stroke-width="1.5"/>
+</g>
+<text class="num" x="600.4462474645031" y="582" text-anchor="middle">25</text>
+<line x1="621.2576064908724" x2="621.2576064908724" y1="547.9668218508077" y2="519.5078020702371" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="618.2576064908724" x2="624.2576064908724" y1="547.9668218508077" y2="547.9668218508077" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<line x1="618.2576064908724" x2="624.2576064908724" y1="519.5078020702371" y2="519.5078020702371" stroke="var(--R2)" stroke-width="1.5" opacity=".55"/>
+<g><title>26. Bundle: Luna + food/drink search + country correction: 0.165 (about 18%); change -0.043, 95% interval -0.054 to -0.032</title>
+<circle cx="621.2576064908724" cy="533.8274438567862" r="5.5" fill="var(--R2)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="621.2576064908724" y="582" text-anchor="middle">26</text>
+<text class="tag" x="612.2576064908724" y="537.8274438567862" text-anchor="end">bundle 022</text>
+<g><title>27. v1.1 prompt, unchanged (GPT-6 Luna, no correction): 0.435 (about 55%)</title>
+<rect x="668.2860040567953" y="180.18796584191298" width="10" height="10" fill="var(--R3)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="673.2860040567953" y="582" text-anchor="middle">27</text>
+<text class="tag" x="681.2860040567953" y="176.18796584191298" text-anchor="start">v1.1, Luna, uncorrected</text>
+<line x1="694.0973630831644" x2="694.0973630831644" y1="493.0065268284929" y2="469.7143123466512" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="691.0973630831644" x2="697.0973630831644" y1="493.0065268284929" y2="493.0065268284929" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="691.0973630831644" x2="697.0973630831644" y1="469.7143123466512" y2="469.7143123466512" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<g><title>28. Luna + region correction: 0.205 (about 23%); change -0.027, 95% interval -0.036 to -0.018</title>
+<circle cx="694.0973630831644" cy="481.5560766762283" r="5.5" fill="var(--R3)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="694.0973630831644" y="582" text-anchor="middle">28</text>
+<text class="tag" x="702.0973630831644" y="472.5560766762283" text-anchor="start">correction by region</text>
+<line x1="714.9087221095335" x2="714.9087221095335" y1="537.6925892143981" y2="515.0592912614457" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="711.9087221095335" x2="717.9087221095335" y1="537.6925892143981" y2="537.6925892143981" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="711.9087221095335" x2="717.9087221095335" y1="515.0592912614457" y2="515.0592912614457" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<g><title>29. Luna + food/drink search: 0.171 (about 19%); change -0.035, 95% interval -0.044 to -0.026</title>
+<circle cx="714.9087221095335" cy="526.2467804697673" r="5.5" fill="var(--R3)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="714.9087221095335" y="582" text-anchor="middle">29</text>
+<text class="tag" x="722.9087221095335" y="516.2467804697673" text-anchor="start">+ food/drink search</text>
+<line x1="735.7200811359028" x2="735.7200811359028" y1="549.4403896887763" y2="524.3858071551008" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="732.7200811359028" x2="738.7200811359028" y1="549.4403896887763" y2="549.4403896887763" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="732.7200811359028" x2="738.7200811359028" y1="524.3858071551008" y2="524.3858071551008" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<g><title>30. Bundle 022 (R3 rescore): 0.163 (about 18%); change -0.043, 95% interval -0.053 to -0.033</title>
+<circle cx="735.7200811359028" cy="536.7399182890865" r="5.5" fill="var(--R3)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="735.7200811359028" y="582" text-anchor="middle">30</text>
+<text class="tag" x="739.7200811359028" y="558.7399182890865" text-anchor="start">+ by country = v1.2</text>
+<line x1="756.5314401622719" x2="756.5314401622719" y1="538.9046694222202" y2="535.1958933786996" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="753.5314401622719" x2="759.5314401622719" y1="538.9046694222202" y2="538.9046694222202" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<line x1="753.5314401622719" x2="759.5314401622719" y1="535.1958933786996" y2="535.1958933786996" stroke="var(--R3)" stroke-width="1.5" opacity=".55"/>
+<g><title>31. Bundle 022 + hostel slope correction: 0.162 (about 18%); change -0.000, 95% interval -0.002 to 0.001</title>
+<circle cx="756.5314401622719" cy="537.0612111267562" r="4.6" fill="var(--surface)" stroke="var(--R3)" stroke-width="1.5"/>
+</g>
+<text class="num" x="756.5314401622719" y="582" text-anchor="middle">31</text>
+<g><title>32. Bundle 022 on the 100-city sample: 0.176 (about 19%)</title>
+<rect x="870.1561866125762" y="514.6261744867586" width="10" height="10" fill="var(--S100)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="875.1561866125762" y="582" text-anchor="middle">32</text>
+<text class="tag" x="873.1561866125762" y="540.6261744867586" text-anchor="start">bundle 022</text>
+<line x1="895.9675456389454" x2="895.9675456389454" y1="522.2545474369268" y2="462.23702109365155" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<line x1="892.9675456389454" x2="898.9675456389454" y1="522.2545474369268" y2="522.2545474369268" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<line x1="892.9675456389454" x2="898.9675456389454" y1="462.23702109365155" y2="462.23702109365155" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<g><title>33. Web search for accommodation too: 0.197 (about 22%); change 0.021, 95% interval -0.002 to 0.044</title>
+<circle cx="895.9675456389454" cy="492.9607324917788" r="4.6" fill="var(--surface)" stroke="var(--S100)" stroke-width="1.5"/>
+</g>
+<text class="num" x="895.9675456389454" y="582" text-anchor="middle">33</text>
+<line x1="916.7789046653145" x2="916.7789046653145" y1="541.1562591222305" y2="492.0117287940039" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<line x1="913.7789046653145" x2="919.7789046653145" y1="541.1562591222305" y2="541.1562591222305" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<line x1="913.7789046653145" x2="919.7789046653145" y1="492.0117287940039" y2="492.0117287940039" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<g><title>34. Web search for hostels only (whole-room wording): 0.179 (about 20%); change 0.003, 95% interval -0.017 to 0.021</title>
+<circle cx="916.7789046653145" cy="516.1138733883822" r="4.6" fill="var(--surface)" stroke="var(--S100)" stroke-width="1.5"/>
+</g>
+<text class="num" x="916.7789046653145" y="582" text-anchor="middle">34</text>
+<line x1="937.5902636916837" x2="937.5902636916837" y1="548.4681504087143" y2="497.5356013176175" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<line x1="934.5902636916837" x2="940.5902636916837" y1="548.4681504087143" y2="548.4681504087143" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<line x1="934.5902636916837" x2="940.5902636916837" y1="497.5356013176175" y2="497.5356013176175" stroke="var(--S100)" stroke-width="1.5" opacity=".55"/>
+<g><title>35. Booking prices of 4 comparable cities as context: 0.173 (about 19%); change -0.003, 95% interval -0.022 to 0.017</title>
+<circle cx="937.5902636916837" cy="523.3756848174539" r="4.6" fill="var(--surface)" stroke="var(--S100)" stroke-width="1.5"/>
+</g>
+<text class="num" x="937.5902636916837" y="582" text-anchor="middle">35</text>
+<g><title>36. Previous best: Luna + region correction: 0.220 (about 25%)</title>
+<rect x="1009.5922920892497" y="457.2415744723086" width="10" height="10" fill="var(--Test)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="1014.5922920892497" y="582" text-anchor="middle">36</text>
+<text class="tag" x="1008.5922920892497" y="452.2415744723086" text-anchor="start">Luna + region</text>
+<line x1="1035.4036511156187" x2="1035.4036511156187" y1="521.6631281462414" y2="482.7801790022847" stroke="var(--Test)" stroke-width="1.5" opacity=".55"/>
+<line x1="1032.4036511156187" x2="1038.4036511156187" y1="521.6631281462414" y2="521.6631281462414" stroke="var(--Test)" stroke-width="1.5" opacity=".55"/>
+<line x1="1032.4036511156187" x2="1038.4036511156187" y1="482.7801790022847" y2="482.7801790022847" stroke="var(--Test)" stroke-width="1.5" opacity=".55"/>
+<g><title>37. Bundle 022 on held-out cities: 0.190 (about 21%); change -0.031, 95% interval -0.046 to -0.016</title>
+<circle cx="1035.4036511156187" cy="502.12300856892585" r="5.5" fill="var(--Test)" stroke="var(--surface)" stroke-width="2"/>
+</g>
+<text class="num" x="1035.4036511156187" y="582" text-anchor="middle">37</text>
+<text class="tag" x="1044.4036511156187" y="506.12300856892585" text-anchor="start">v1.2</text>
+<text class="best val" x="84" y="160" fill="var(--R1)">best 0.207 ≈ 23%</text>
+<text class="best val" x="389.92697768762685" y="160" fill="var(--R2)">best 0.165 ≈ 18%</text>
+<text class="best val" x="654.2312373225153" y="160" fill="var(--R3)">best 0.163 ≈ 18%</text>
+<text class="best val" x="856.1014198782963" y="160" fill="var(--S100)">best 0.176 ≈ 19%</text>
+<text class="best val" x="995.5375253549697" y="160" fill="var(--Test)">best 0.190 ≈ 21%</text>
+<text class="atitle" x="589" y="600" text-anchor="middle">Experiment number (see the key)</text>
+<g transform="translate(16,630)"><rect x="1" y="-5" width="10" height="10" fill="var(--muted)"/><text x="18" y="4">Starting point</text></g>
+<g transform="translate(136,630)"><circle cx="6" cy="0" r="5.5" fill="var(--muted)"/><text x="18" y="4">Accepted</text></g>
+<g transform="translate(232,630)"><circle cx="6" cy="0" r="4.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="18" y="4">Rejected</text></g>
+<g transform="translate(324,630)"><circle cx="6" cy="0" r="4.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/><circle cx="6" cy="0" r="1.8" fill="var(--muted)"/><text x="18" y="4">Passed, but an accepted method was already better</text></g>
+<g transform="translate(654,630)"><path d="M6,-6 L12,0 L6,6 L0,0 Z" fill="var(--muted)"/><text x="18" y="4">Original v1 prices</text></g>
+<g transform="translate(804,630)"><line x1="6" x2="6" y1="-7" y2="7" stroke="var(--muted)" stroke-width="1.5"/><text x="18" y="4">95% interval of the change</text></g>
+<g transform="translate(16,654)"><line x1="0" x2="14" y1="0" y2="0" stroke="var(--muted)" stroke-width="2.5"/><text x="20" y="4">Best accepted so far</text></g>
+<g transform="translate(186,654)"><line x1="0" x2="14" y1="0" y2="0" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="20" y="4">0.015 below the best: the minimum gain to be accepted</text></g>
+<text class="axis" x="16" y="698">Points 5, 13, 14, 23, 28 and 30 were judged against a variant other than the line beside them (listed in the key); their intervals are relative to that variant.</text>
+<text class="axis" x="16" y="680">Error score: budget-weighted mean of |ln(estimate ÷ reference)| per city, averaged over the panel. Typical price miss = e^score − 1.</text>
+</svg>
