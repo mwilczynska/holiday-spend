@@ -3987,3 +3987,15 @@ Rollout (20 November 2026): PR #25 squash-merged as `c690c354`; Production check
 after a full backup taken and verified with the old running image; the previous image is tagged for rollback. Local and
 public health passed, pre/post business-table counts matched, and all 531 stored v1.2 estimates resolve to GPT-6 Luna,
 so no stored city changed.
+
+## 29 November 2026 — Hill-climb experiments added to the methodology
+
+Owner: document the hill climb with its plot, made readable. The interactive progress page needed hovering to identify
+points, so a static figure was generated instead (`plot-hill-climb.mjs` on the research branch, commit `72a4b99f`).
+Changes from the interactive chart: points numbered 1 to 37 with a key; accepted steps and starting points labelled;
+each candidate shows the 95% paired interval of its change; a dashed line marks the 0.015 minimum gain, which explains
+rejected points that sit below the best line; plain axis titles ("Error score", "Typical price miss"). R3 now starts
+from GPT-6 Luna's uncorrected v1.1 score (0.435), matching the methodology's accuracy table, instead of Haiku (0.420),
+and the two Haiku rescore rows are left out of R3. Six points (5, 13, 14, 23, 28, 30) were judged against a variant
+other than the line beside them; the figure and key say so. The methodology's "38 changes" counted register rows,
+including starting points; the figure shows 30 judged changes, and the text now says 30.

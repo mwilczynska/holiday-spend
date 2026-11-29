@@ -1,5 +1,16 @@
 # City Cost v1.1 — Restore the Simple, Effective Method
 
+## Hill-climb section in the methodology (29 November 2026)
+
+Owner: add the hill-climb experiments and plot to the methodology, with clearer labels and annotations.
+
+- [x] Static annotated figure generated on the research branch (`plot-hill-climb.mjs`, commit `72a4b99f`); light-only
+      copy in `public/figures/city-cost-hill-climb.svg`.
+- [x] `docs/product/city-cost-methodology.md` section 11 "How v1.2 was found" with scoring, acceptance rule, panels,
+      figure, findings and numbered key; later sections renumbered; "38 changes" corrected to 30 judged changes.
+- [x] `/estimates` tile "How v1.2 was found" mirrors the section.
+- [ ] Merge to `main` and deploy (owner decision).
+
 ## Model-agnostic city generation (19 November 2026)
 
 The owner asked that users can generate city costs with any model and reasoning effort, Haiku included, and asked
