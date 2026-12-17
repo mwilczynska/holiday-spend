@@ -576,3 +576,13 @@ checkout is under a synced folder before diagnosing anything else.
 | `src/lib/country-metadata.ts` | Canonical country identity and defaults |
 | `data/reference/city_costs_app_aud.csv` | Live 121-city v1 dataset |
 | `feat/city-cost-methodology-v6` | Retained v6 research branch; not a current product path |
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
